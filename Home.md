@@ -10,10 +10,6 @@ If running only in CASA, add these lines to init.py:
 
     sys.path.append("/users/elastufk/Documents/Python/DR/")
     import script_generator as sg
-    import mypre_imaging as mp
-
-Or if you want all the code...
-    import dr
 
 ## Running the script generator by itself:
 
@@ -45,15 +41,3 @@ After running successfully (hopefully!), Python will output:
 
 Open up the script and let me know if anything needs to be fixed or was generated incorrectly!
 
-## Running the whole pre-imaging process (including script generation):
-
-in python or ipython, type:
-
-    import mypre_imaging as mp
-    mp.main()
-
-    (can you also run: python mypre_imaging.py ? Or do you have to be in the same directory as the module?)
-
-You will be prompted to enter the project type, lustre area name or directory you want to use for the reduction, the paragraph in your SCOPS or NADR ticket, and the location of the *.aot file. 
-
-The script will perform all the tasks outlined in the [pre-imaging workflow](https://safe.nrao.edu/wiki/bin/view/ALMA/NAASC/Cycle2ImagingWorkflow), as well as filling out certain fields of the README.header.txt file and generating a custom scriptForImaging.py (Imaging projects only). For a manual reduction, it will offer the option to run the calibration script(s) once through and generate a pdf of the weblog-like plots. (not currently working)
