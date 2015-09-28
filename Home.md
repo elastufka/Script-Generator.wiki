@@ -1,0 +1,59 @@
+## How to Use:
+
+## Python Setup:
+
+(Bash) Open your .profile.personal and add this line:
+
+    export PYTHONPATH=${PYTHONPATH}:/users/elastufk/Documents/Python/DR
+
+If running only in CASA, add these lines to init.py:
+
+    sys.path.append("/users/elastufk/Documents/Python/DR/")
+    import script_generator as sg
+    import mypre_imaging as mp
+
+Or if you want all the code...
+    import dr
+
+## Running the script generator by itself:
+
+Start python or ipython
+
+type: 
+
+    import script_generator as sg
+    sg.generate('SB_name','project_directory')
+
+(In CASA - not yet working):
+    sg.generate('SB_name','project_directory')
+
+for example:
+
+    import script_generator as sg
+    sg.generate('NGC6357__a_03_7M')
+
+The SB name should be exactly as it appears on your SCOPS or NADR ticket. The script will search for your data directory structure beginning in the present working directory. Optional arguments include the reduction directory, eg sg.generate('NGC6357__a_03_7M','/lustre/naasc/elastufk/Reduce_00001') . The directory is the top level of where your ms's are stored - for imaging, the folder above sg_ouss_id/ and for manual calibration, the folder above Imaging/ , Combination/, and Calibrated_XXX . If you want to turn off the comments to the data reducer, use sg.generate('NGC6357__a_03_7M','/lustre/naasc/elastufk/Reduce_00001', comments= False)
+
+If the ALMA OT file (ex. 2013.1.00001.S_v1.aot) is not in the project directory (ex. Reduce_00001), you will be prompted to enter the complete path and file name of the .aot file. 
+
+If this is a manual calibration assignment, you may be prompted to enter the MOUS code, again exactly as it appears on the SCOPS or NADR ticket.
+
+After running successfully (hopefully!), Python will output:
+
+    Your custom scriptForImaging.py is in /lustre/naasc/elastufk/
+    Reduce_00001/sg_ouss_id/group_ouss_id/member_ouss_id/calibrated
+
+Open up the script and let me know if anything needs to be fixed or was generated incorrectly!
+
+## Running the whole pre-imaging process (including script generation):
+
+in python or ipython, type:
+
+    import mypre_imaging as mp
+    mp.main()
+
+    (can you also run: python mypre_imaging.py ? Or do you have to be in the same directory as the module?)
+
+You will be prompted to enter the project type, lustre area name or directory you want to use for the reduction, the paragraph in your SCOPS or NADR ticket, and the location of the *.aot file. 
+
+The script will perform all the tasks outlined in the [pre-imaging workflow](https://safe.nrao.edu/wiki/bin/view/ALMA/NAASC/Cycle2ImagingWorkflow), as well as filling out certain fields of the README.header.txt file and generating a custom scriptForImaging.py (Imaging projects only). For a manual reduction, it will offer the option to run the calibration script(s) once through and generate a pdf of the weblog-like plots. (not currently working)
