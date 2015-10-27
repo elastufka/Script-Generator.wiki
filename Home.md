@@ -6,6 +6,13 @@
 
     export PYTHONPATH=${PYTHONPATH}:/users/elastufk/Documents/Python/DR
 
+in CASA:
+
+Go to ~/.casa/ and open up your init.py file. Add these lines:
+
+    sys.path.append("/users/elastufk/Documents/Python/DR/")
+    import script_generator_CASA as sg
+
 ## Running the script generator by itself:
 
 Start python or ipython
