@@ -13,6 +13,20 @@ Go to ~/.casa/ and open up your init.py file. Add these lines:
     sys.path.append("/users/elastufk/Documents/Python/DR/")
     import script_generator_CASA as sg
 
+## Running in CASA:
+
+Open CASA. Go to the top level directory of your reduction, ie /lustre/naasc/elastufk/Reduce_00001 .
+
+type:
+
+    sg.generate('SB_Name')
+
+If you'd rather not cd, input the path to your reduction directory too:
+
+    sg.generate('SB_Name', '/lustre/naasc/elastufk/Reduce_00001')
+
+If the .aot file is in that directory, that's all you have to enter. Otherwise you will be prompted to input its location and file name. The option comments=False turns off the comments to the data reducer.
+
 ## Running the script generator by itself:
 
 Start python or ipython
