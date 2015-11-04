@@ -19,11 +19,11 @@ Open CASA. Go to the top level directory of your reduction, ie /lustre/naasc/ela
 
 type:
 
-    sg.generate('SB_Name')
+    sg.generate('name_of_your_SB')
 
 If you'd rather not cd, input the path to your reduction directory too:
 
-    sg.generate('SB_Name', '/lustre/naasc/elastufk/Reduce_00001')
+    sg.generate('name_of_your_SB', '/lustre/naasc/elastufk/Reduce_00001')
 
 If the .aot file is in that directory, that's all you have to enter. Otherwise you will be prompted to input its location and file name. The option comments=False turns off the comments to the data reducer.
 
@@ -34,7 +34,7 @@ Start python or ipython
 type: 
 
     import script_generator as sg
-    sg.generate('SB_Name')
+    sg.generate('name_of_your_SB')
 
 The SB name should be exactly as it appears on your SCOPS or NADR ticket. The script will search for your data directory structure beginning in the present working directory. Optional arguments include the reduction directory, eg sg.generate('NGC6357__a_03_7M','/lustre/naasc/elastufk/Reduce_00001') . The directory is the top level of where your ms's are stored - for imaging, the folder above sg_ouss_id/ and for manual calibration, the folder above Imaging/ , Combination/, and Calibrated_XXX . If you want to turn off the comments to the data reducer, use sg.generate('NGC6357__a_03_7M','/lustre/naasc/elastufk/Reduce_00001', comments= False)
 
