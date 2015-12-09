@@ -49,3 +49,15 @@ After running successfully (hopefully!), Python will output:
 
 Open up the script and let me know if anything needs to be fixed or was generated incorrectly!
 
+##Generate the imaging script template (Under construction)
+
+In CASA:
+
+     sg.generate('template')
+
+or
+     sg.generate('Template')
+
+or 
+
+     sg.generate('some_dummy_SB_name', template = True)
