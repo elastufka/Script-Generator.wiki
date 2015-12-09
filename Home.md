@@ -62,3 +62,7 @@ or
 or 
 
      sg.generate('some_dummy_SB_name', template = True)
+
+##Generate scriptForImaging_prep and scriptForImaging 
+
+Coming soon
