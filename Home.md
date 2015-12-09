@@ -56,6 +56,7 @@ In CASA:
      sg.generate('template')
 
 or
+
      sg.generate('Template')
 
 or 
