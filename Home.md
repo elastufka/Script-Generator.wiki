@@ -1,3 +1,4 @@
+Alert - won't work for manual calibration since doing away with the Combination/ and calibrated.ms structure. Will fix soon.
 ## How to Use:
 
 ## Python Setup:
