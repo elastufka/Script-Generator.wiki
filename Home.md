@@ -65,5 +65,4 @@ or
      sg.generate('some_dummy_SB_name', template = True)
 
 ##Generate scriptForImaging_prep and scriptForImaging 
-
-Coming soon
+This is now the default setting. Two scripts will be generated. To turn it off, use the option split=False
